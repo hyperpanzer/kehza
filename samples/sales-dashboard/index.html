@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEZHA Solutions</title>
+<meta name="description" content="Sample sales dashboard by KEZHA Solutions. Made-up shop, people and sales.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css"><script src="script.js" defer></script><script src="../inside.js"></script></head>
+<body>
+<svg hidden>
+<symbol id="home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4zM8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></symbol>
+<symbol id="new" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></symbol>
+<symbol id="done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.8 2.7L16 9.5"/></symbol>
+<symbol id="tag" viewBox="0 0 24 24"><path d="M4 4h8l8 8-8 8-8-8zM8.5 8.5h.01"/></symbol>
+<symbol id="low" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4.5M12 17h.01"/></symbol>
+<symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c0-8 12-8 12 0M15.5 5.3a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .9 3 2.7 3 5.2"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 1.5h-15zM10 21h4"/></symbol>
+</svg>
+
+<aside id="side"><a class="logo" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3 7.5 7.5 3-7.5 3-3 7.5L9 15l-7.5-3L9 9z"/></svg>Sales Dashboard</a>
+<nav aria-label="Main">
+<a href="#"><svg><use href="#home"/></svg>Dashboard</a>
+<h2>Orders</h2>
+<a href="#orders"><svg><use href="#bag"/></svg>All orders</a>
+<a href="#new-orders"><svg><use href="#new"/></svg>New <b data-count="New"></b></a>
+<a href="#packed"><svg><use href="#box"/></svg>Packed <b data-count="Packed"></b></a>
+<a href="#delivered"><svg><use href="#done"/></svg>Delivered</a>
+<h2>Shop</h2>
+<a href="#products"><svg><use href="#tag"/></svg>Products</a>
+<a href="#low-stock"><svg><use href="#low"/></svg>Low stock <b data-count="low"></b></a>
+<a href="#customers"><svg><use href="#people"/></svg>Customers</a>
+</nav>
+<a class="leave" href="../../services.html"><svg><use href="#back"/></svg>Back to KEZHA</a></aside>
+<button class="scrim" aria-label="Close menu"></button>
+
+<div class="page">
+<header><button class="icon" id="toggle" aria-label="Menu" aria-controls="side"><svg><use href="#menu"/></svg></button><h1 id="title"></h1>
+<a class="want" href="../../contact.html">I want one like this</a>
+<a class="icon" href="#new-orders" aria-label="New orders"><svg><use href="#bell"/></svg><b data-count="New"></b></a>
+<p class="me"><i aria-hidden="true">Me</i><span>Owner</span></p></header>
+
+<main>
+<section class="panel sales dash"><div class="head"><div><h2>Sales</h2><p id="range"></p></div>
+<div class="tabs" role="group" aria-label="Show sales for"><button aria-pressed="false" data-n="7" data-size="1">Week</button><button aria-pressed="true" data-n="10" data-size="3">Month</button><button aria-pressed="false" data-n="12" data-size="30">Year</button></div>
+<p class="key"><span style="--c:var(--orange)">Online</span><span style="--c:var(--violet)">Store</span></p></div>
+<div class="body"><div class="sums"><p class="big" id="total"></p><p id="than"></p><p class="big" id="count"></p><p>Orders</p><a class="btn" href="#orders">See all orders</a></div>
+<div class="chart" id="chart" role="img"><div class="grid"></div><svg viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="days"></div><div class="point" hidden><i></i><i></i><p></p></div></div></div>
+<ul class="facts" id="facts"></ul></section>
+
+<section class="panel from dash"><h2>Where orders come from</h2><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"></svg><p id="ring"></p></div><ul id="from"></ul></section>
+
+<ul class="cards dash" id="cards"></ul>
+
+<section class="panel feed dash"><h2>Latest activity</h2><ol id="feed"></ol></section>
+
+<section class="panel list"><div class="head"><div><h2 id="name"></h2><p id="hint"></p></div></div>
+<div class="tools"><button class="btn" id="open">Add order</button><input id="find" type="search" placeholder="Search" aria-label="Search this list"></div>
+<table><thead></thead><tbody></tbody></table>
+<div class="pages"><p id="shown" role="status"></p><div id="pages"></div></div></section>
+</main>
+
+<footer><p>Sales Dashboard</p><p>Sample by KEZHA Solutions. Made-up shop, people and sales.</p><p><a href="../../services.html">Services</a><a href="../../contact.html">Contact</a></p></footer>
+</div>
+
+<dialog id="add" aria-labelledby="addname"><form method="dialog"><h2 id="addname">Add order</h2>
+<label>Customer<input name="who" required maxlength="40" autocomplete="off"></label>
+<label>Product<select name="item"></select></label>
+<label>How many<input name="qty" type="number" min="1" value="1" required></label>
+<label>From<select name="src"><option>Facebook</option><option>Website</option><option>Store</option></select></label>
+<p><button class="btn plain" value="no" formnovalidate>Cancel</button><button class="btn" value="yes">Add order</button></p></form></dialog>
+</body></html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KEZHA Solutions</title>
+<meta name="description" content="Sample 3D car showroom by KEZHA Solutions. Turn the cars, open the doors, sit inside.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..600&family=Tenor+Sans&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js"}}</script>
+<script src="script.js" defer></script><script src="../inside.js"></script></head>
+<body>
+<svg class="defs" aria-hidden="true">
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+<symbol id="i-light" viewBox="0 0 24 24"><path d="M12 5.5c-5 0-8.5 2.6-8.5 6.5s3.5 6.5 8.5 6.5z"/><path d="M16 7.5l5-1M16 12h5M16 16.5l5 1"/></symbol>
+<symbol id="i-door" viewBox="0 0 24 24"><path d="M4 11l6-6.5h10V19.5H4zM4 11h16M14.5 14.5h2.5"/></symbol>
+<symbol id="i-turn" viewBox="0 0 24 24"><path d="M20 5v5h-5M19.4 10A8 8 0 1 0 20 14"/></symbol>
+</svg>
+<div class="room" aria-hidden="true"><i data-for="phantom"></i><i data-for="aurus"></i><i data-for="mazda"></i></div>
+<p class="big" aria-hidden="true"></p>
+<header><a class="logo" href="#" data-start>Car Showroom</a>
+<div class="cars" role="group" aria-label="Cars"><button data-car="phantom" aria-pressed="true">Rolls-Royce Phantom</button><button data-car="aurus" aria-pressed="false">Aurus Senat</button><button data-car="mazda" aria-pressed="false">Mazda2</button></div>
+<div class="out"><a href="../../services.html" aria-label="Back to KEZHA"><svg><use href="#i-back"/></svg><span>Back to KEZHA</span></a><a class="want" href="../../contact.html">I want one like this</a></div></header>
+<main><h1 class="sr">3D car showroom</h1><canvas role="img" aria-label="3D car. Use the view buttons to look around."></canvas><p class="wait" role="status">Loading</p></main>
+<div class="panel"><div class="views" role="group" aria-label="Outside" hidden></div><div class="views" role="group" aria-label="Inside" hidden></div>
+<div class="acts" role="group" aria-label="Car"><button data-do="lights" aria-pressed="false"><svg><use href="#i-light"/></svg>Lights</button><button data-do="doors" aria-pressed="false"><svg><use href="#i-door"/></svg>Doors</button><button data-do="turn" aria-pressed="false"><svg><use href="#i-turn"/></svg>Turn</button></div></div>
+<footer>Drag to look around. Sample by KEZHA Solutions, not connected to the car brands.</footer>
+</body></html>

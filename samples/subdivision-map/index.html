@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KEZHA Solutions</title>
+<meta name="description" content="Sample interactive map by KEZHA Solutions. Made-up subdivision, real free photos.">
+<link rel="preconnect" href="https://images.unsplash.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@400..600&display=swap">
+<link rel="stylesheet" href="style.css"><script src="script.js" defer></script><script src="view3d.js" defer></script><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js"><script src="../inside.js"></script></head>
+<body>
+<svg class="defs" aria-hidden="true">
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21c4-4.5 7-8 7-11.5a7 7 0 0 0-14 0C5 13 8 16.5 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-pool" viewBox="0 0 24 24"><path d="M3 16c2.3 0 2.3-1.5 4.5-1.5S9.8 16 12 16s2.3-1.5 4.5-1.5S18.8 16 21 16M3 20c2.3 0 2.3-1.5 4.5-1.5S9.8 20 12 20s2.3-1.5 4.5-1.5S18.8 20 21 20M8 12V5.5a2 2 0 0 1 4 0M16 12V5.5a2 2 0 0 1 4 0M8 8.5h8"/></symbol>
+<symbol id="i-park" viewBox="0 0 24 24"><path d="M12 21v-8M12 16l3-2.5M12 3a5 5 0 0 0-5 5 4.5 4.5 0 0 0 1 8.5h8A4.5 4.5 0 0 0 17 8a5 5 0 0 0-5-5z"/></symbol>
+<symbol id="i-chapel" viewBox="0 0 24 24"><path d="M12 2.5v5M10 4.5h4M5 21v-8l7-5.5 7 5.5v8zM10 21v-4a2 2 0 0 1 4 0v4"/></symbol>
+<symbol id="i-gate" viewBox="0 0 24 24"><path d="M4 21V8l8-4 8 4v13M4 12h16M8 12v9M12 12v9M16 12v9"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M4 5v5h5M4.6 10A8 8 0 1 1 4 14"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M20 5v5h-5M19.4 10A8 8 0 1 0 20 14"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+</svg>
+
+<header><a class="logo" href="#" data-home><svg><use href="#i-map"/></svg>Subdivision Map</a>
+<nav aria-label="Places" id="places"></nav>
+<div class="out"><a href="../../services.html" aria-label="Back to KEZHA"><svg><use href="#i-back"/></svg><span>Back to KEZHA</span></a><a class="want" href="../../contact.html">I want one like this</a></div></header>
+
+<main>
+<canvas id="deep" aria-hidden="true"></canvas>
+<svg id="map" tabindex="0" role="group" aria-label="Map of the subdivision. Arrow keys move it, plus and minus zoom. Every lot is also in the list."><g id="view"></g></svg>
+<aside id="side" aria-label="Find a lot">
+<div class="head"><h1>Find your lot</h1><button class="more" id="more" aria-expanded="false" aria-controls="lots">Show the list</button></div>
+<div class="stats" id="status" role="group" aria-label="Show"></div>
+<div class="extra"><label class="price"><span>Highest price</span><output id="upto"></output><input id="max" type="range"></label>
+<div class="size"><span id="size-name">Lot size in sqm</span><div id="size" role="group" aria-labelledby="size-name"></div></div>
+<p class="count"><span id="count" aria-live="polite"></span><span>Lowest price first</span></p>
+<ul id="lots"></ul></div>
+<footer>Sample by KEZHA Solutions. Not a real place, and prices are made up. Photos: Unsplash.</footer></aside>
+<section id="card" aria-label="Details" tabindex="-1" hidden></section><div id="tip" hidden></div>
+<div class="mode" id="mode" hidden><div role="group" aria-label="View"><button data-mode="2" aria-pressed="true">2D</button><button data-mode="3" aria-pressed="false">3D</button></div><button class="spin" data-spin="-45" aria-label="Turn left"><svg><use href="#i-left"/></svg></button><button class="spin" data-spin="45" aria-label="Turn right"><svg><use href="#i-right"/></svg></button></div>
+<div class="zoom"><button data-zoom="1.5" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button><button data-zoom=".667" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button><button data-home aria-label="Show the whole map"><svg><use href="#i-fit"/></svg></button></div>
+</main>
+
+<dialog id="ask" aria-labelledby="ask-title"><form method="dialog" novalidate></form></dialog>
+</body></html>
